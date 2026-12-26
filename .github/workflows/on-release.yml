@@ -27,6 +27,7 @@ jobs:
     needs: one_run
     steps:
       - uses: actions/checkout@v3
+        timeout-minutes: 5
       - uses: actions/cache@v3
         id: cache
         with:
@@ -41,6 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        timeout-minutes: 5
       - uses: actions/cache@v3
         with:
           path: node_modules
@@ -58,6 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        timeout-minutes: 5
       - uses: actions/cache@v3
         with:
           path: node_modules
@@ -70,7 +73,9 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v3
+        timeout-minutes: 5
       - uses: actions/checkout@v3
+        timeout-minutes: 5
         with:
           ref: 'gh-pages'
           path: 'gh-pages'
@@ -106,6 +111,7 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v3
+        timeout-minutes: 5
       - uses: actions/cache@v3
         with:
           path: node_modules
